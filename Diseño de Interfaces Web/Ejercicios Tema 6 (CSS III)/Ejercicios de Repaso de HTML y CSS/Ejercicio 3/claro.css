@@ -1,0 +1,17 @@
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    color: black;
+    background-color: white;
+}
+
+header, main {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+h1, h2 {
+    color: blue;
+}

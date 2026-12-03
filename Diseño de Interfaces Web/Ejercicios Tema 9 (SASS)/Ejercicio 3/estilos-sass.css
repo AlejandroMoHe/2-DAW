@@ -1,0 +1,43 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f5f3e8;
+}
+body header {
+  background-color: #244b3c;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+body header h1 {
+  margin: 0;
+}
+body section {
+  margin: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: white;
+}
+body section h2 {
+  color: #477a46;
+}
+body section p {
+  font-size: 16px;
+}
+body .objetivos .tarjeta {
+  background-color: #e4edcf;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 5px;
+}
+body .objetivos .tarjeta:hover {
+  background-color: #cbdcaf;
+}
+body footer {
+  background-color: #244b3c;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+/*# sourceMappingURL=estilos-sass.css.map */

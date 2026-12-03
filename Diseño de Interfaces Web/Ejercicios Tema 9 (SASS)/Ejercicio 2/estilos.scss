@@ -1,0 +1,54 @@
+$color-principal: #3498db;
+$color-secundario: #2c3e50;
+$color-fondo: #f2f2f2;
+$fuente: Arial, sans-serif;
+
+body {
+    font-family: $fuente;
+    margin: 0;
+    background-color: $color-fondo;
+
+    header {
+        background-color: $color-secundario;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    section {
+        margin: 20px;
+        padding: 20px;
+        border-radius: 10px;
+
+        h2 {
+            color: $color-principal;
+        }
+
+        p {
+            font-size: 16px;
+        }
+    }
+
+    .inicio {
+        background-color: white;
+
+        &:hover {
+            background-color: #eaf5fc;
+        }
+    }
+
+    .sobre {
+        background-color: #dceef8;
+    }
+
+    .contacto {
+        background-color: white;
+    }
+
+    footer {
+        background-color: $color-secundario;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+}

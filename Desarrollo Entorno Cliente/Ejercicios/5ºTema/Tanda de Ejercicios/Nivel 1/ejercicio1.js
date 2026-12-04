@@ -7,7 +7,7 @@ const trafico = {
   }
 };
 
-// Pruebas en consola
+
 console.log("4829KLP:", trafico.esValida("4829KLP"));   // true (válida)
 console.log("1234ABC:", trafico.esValida("1234ABC"));   // false (contiene vocal A)
 console.log("9999ÑLP:", trafico.esValida("9999ÑLP"));   // false (contiene Ñ)

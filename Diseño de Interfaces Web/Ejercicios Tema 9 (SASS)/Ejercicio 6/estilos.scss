@@ -1,0 +1,66 @@
+@use "sass:color";
+
+$num-cajas: 4;
+$tamano-base: 100px;
+$color-base: #1e40af;
+$paso-aclarado: 10%;
+$color-borde: #0f172a;
+$color-texto: #ffffff;
+$fuente-cajas: system-ui, -apple-system, sans-serif;
+
+
+@mixin estilo-caja($color-fondo, $ancho: $tamano-base, $alto: $tamano-base) {
+  width: $ancho;
+  height: $alto;
+  background-color: $color-fondo;
+  color: $color-texto;
+  border: 2px solid $color-borde;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $fuente-cajas;
+  font-weight: 600;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8fafc;
+  font-family: $fuente-cajas;
+  padding: 24px;
+}
+
+.contenedor {
+  text-align: center;
+
+  h1 {
+    font-size: 1.4rem;
+    color: #0f172a;
+    margin-bottom: 24px;
+  }
+}
+
+.cajas-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+@for $i from 1 through $num-cajas {
+  $porcentaje-aclarado: ($i - 1) * $paso-aclarado;
+  $color-aclarado: color.adjust($color-base, $lightness: $porcentaje-aclarado);
+
+  .caja--#{$i} {
+    @include estilo-caja($color-aclarado);
+  }
+}

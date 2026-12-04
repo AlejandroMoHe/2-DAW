@@ -1,0 +1,137 @@
+$color-fondo-pagina: #f7f7f7;
+$color-fondo-contenido: #ffffff;
+$color-banner-principal: #2b0080;
+$color-subcabecera: #004d00;
+$color-borde-banner: #111111;
+$color-texto-cabecera: #ffffff;
+$color-texto-principal: #1a1a1a;
+$color-texto-secundario: #222222;
+
+$fuente-principal: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+$tamano-base: 16px;
+$tamano-titulo-principal: 2rem;
+$tamano-subcabecera: 0.95rem;
+$tamano-titulo-curso: 1.05rem;
+$tamano-modulo: 0.92rem;
+$interlineado-base: 1.5;
+
+$ancho-contenedor: 960px;
+$grosor-borde: 3px;
+$espaciado-general: 16px;
+$separacion-columnas: 48px;
+
+
+$altura-subcabecera: 30px;
+$altura-banner-principal: $altura-subcabecera * 5;
+
+@mixin estilo-cabecera($bg-color, $alto, $tamano-fuente, $peso-fuente: bold) {
+  background-color: $bg-color;
+  color: $color-texto-cabecera;
+  min-height: $alto;
+  font-size: $tamano-fuente;
+  font-weight: $peso-fuente;
+  border: $grosor-borde solid $color-borde-banner;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 $espaciado-general;
+}
+
+
+@mixin estilo-texto-general($color: $color-texto-principal, $tamano: $tamano-modulo, $peso: normal) {
+  font-family: $fuente-principal;
+  color: $color;
+  font-size: $tamano;
+  font-weight: $peso;
+  line-height: $interlineado-base;
+}
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: $color-fondo-pagina;
+  @include estilo-texto-general($color-texto-principal, $tamano-base, normal);
+  padding: $espaciado-general;
+}
+
+.contenedor {
+  max-width: $ancho-contenedor;
+  margin: 0 auto;
+  background-color: $color-fondo-contenido;
+  padding: $espaciado-general;
+}
+
+.banner-principal {
+  @include estilo-cabecera(
+    $bg-color: $color-banner-principal,
+    $alto: $altura-banner-principal,
+    $tamano-fuente: $tamano-titulo-principal,
+    $peso-fuente: bold
+  );
+
+  h1 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+}
+
+.subcabecera {
+  margin-top: $espaciado-general;
+  @include estilo-cabecera(
+    $bg-color: $color-subcabecera,
+    $alto: $altura-subcabecera,
+    $tamano-fuente: $tamano-subcabecera,
+    $peso-fuente: bold
+  );
+
+  p {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+}
+
+.cursos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $separacion-columnas;
+  margin-top: ($espaciado-general * 1.5);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: ($espaciado-general * 1.5);
+  }
+}
+
+.curso {
+  h2 {
+    @include estilo-texto-general($color-texto-principal, $tamano-titulo-curso, bold);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+}
+
+.lista-modulos {
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .modulo-nombre {
+    @include estilo-texto-general($color-texto-principal, $tamano-modulo, bold);
+  }
+
+  .modulo-horas {
+    @include estilo-texto-general($color-texto-secundario, $tamano-modulo, bold);
+    white-space: nowrap;
+  }
+}

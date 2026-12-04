@@ -1,0 +1,108 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #f7f7f7;
+  font-family: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.5;
+  padding: 16px;
+}
+
+.contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 16px;
+}
+
+.banner-principal {
+  background-color: #2b0080;
+  color: #ffffff;
+  min-height: 150px;
+  font-size: 2rem;
+  font-weight: bold;
+  border: 3px solid #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 16px;
+}
+.banner-principal h1 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.subcabecera {
+  margin-top: 16px;
+  background-color: #004d00;
+  color: #ffffff;
+  min-height: 30px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  border: 3px solid #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 16px;
+}
+.subcabecera p {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.cursos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px;
+  margin-top: 24px;
+}
+@media (max-width: 768px) {
+  .cursos-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.curso h2 {
+  font-family: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+  color: #1a1a1a;
+  font-size: 1.05rem;
+  font-weight: bold;
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.lista-modulos {
+  list-style: none;
+}
+.lista-modulos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.lista-modulos .modulo-nombre {
+  font-family: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+  color: #1a1a1a;
+  font-size: 0.92rem;
+  font-weight: bold;
+  line-height: 1.5;
+}
+.lista-modulos .modulo-horas {
+  font-family: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+  color: #222222;
+  font-size: 0.92rem;
+  font-weight: bold;
+  line-height: 1.5;
+  white-space: nowrap;
+}/*# sourceMappingURL=estilos.css.map */

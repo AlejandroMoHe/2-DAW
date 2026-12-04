@@ -12,12 +12,12 @@ class DNI extends DocumentoIdentidad {
     validar() {
         const dni = this.numero.toUpperCase();
 
-        // Comprobar formato: 8 números y 1 letra válida
+        // 8 números y 1 letra válida
         if (!/^\d{8}[A-HJ-NP-TV-Z]$/.test(dni)) {
             return false;
         }
 
-        // Comprobar que la letra corresponde al número
+        // letra del número
         const letras = "TRWAGMYFPDXBNJZSQVHLCKE";
         const numero = parseInt(dni.substring(0, 8));
 
@@ -40,7 +40,7 @@ class NIE extends DocumentoIdentidad {
         numero = numero.replace("Y", "1");
         numero = numero.replace("Z", "2");
 
-        // Comprobar la letra correspondiente
+        // Comprobar la letra
         const letras = "TRWAGMYFPDXBNJZSQVHLCKE";
         const valor = parseInt(numero);
 
@@ -48,7 +48,6 @@ class NIE extends DocumentoIdentidad {
     }
 }
 
-// Crear objetos
 const documentos = [
     new DNI("12345678Z"),
     new DNI("12345678A"),
@@ -59,7 +58,7 @@ const documentos = [
     new DocumentoIdentidad("12345678Z")
 ];
 
-// Comprobar validación polimórfica
+
 for (const documento of documentos) {
     console.log(
         documento.constructor.name,

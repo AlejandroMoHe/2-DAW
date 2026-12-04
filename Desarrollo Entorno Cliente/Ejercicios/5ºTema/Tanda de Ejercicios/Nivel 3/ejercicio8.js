@@ -20,16 +20,16 @@ class ValidadorClave {
   }
 }
 
-// Pruebas en consola
+
 const validador = new ValidadorClave();
 
 console.log("Abcdef1!:", validador.esSegura("Abcdef1!"));// true
-console.log("Cort@1A:", validador.esSegura("Cort@1A"));// false (7 caracteres)
-console.log("Abcde 1!:", validador.esSegura("Abcde 1!"));// false (contiene espacio)
-console.log("abcdef1!:", validador.esSegura("abcdef1!"));// false (falta mayúscula)
-console.log("ABCDEF1!:", validador.esSegura("ABCDEF1!"));// false (falta minúscula)
-console.log("Abcdefg!:", validador.esSegura("Abcdefg!"));// false (falta dígito)
-console.log("Abcdef12:", validador.esSegura("Abcdef12"));// false (falta carácter especial)
-console.log("Abcdef1+:", validador.esSegura("Abcdef1+"));// false ('+' no está en el conjunto)
-console.log("A".repeat(18) + "1!:", validador.esSegura("A".repeat(18) + "1!")); // true (20 caracteres)
-console.log("A".repeat(19) + "1!:", validador.esSegura("A".repeat(19) + "1!")); // false (21 caracteres)
+console.log("Cort@1A:", validador.esSegura("Cort@1A"));// false
+console.log("Abcde 1!:", validador.esSegura("Abcde 1!"));// false
+console.log("abcdef1!:", validador.esSegura("abcdef1!"));// false
+console.log("ABCDEF1!:", validador.esSegura("ABCDEF1!"));// false
+console.log("Abcdefg!:", validador.esSegura("Abcdefg!"));// false
+console.log("Abcdef12:", validador.esSegura("Abcdef12"));// false
+console.log("Abcdef1+:", validador.esSegura("Abcdef1+"));// false
+console.log("A".repeat(18) + "1!:", validador.esSegura("A".repeat(18) + "1!")); // true
+console.log("A".repeat(19) + "1!:", validador.esSegura("A".repeat(19) + "1!")); // false

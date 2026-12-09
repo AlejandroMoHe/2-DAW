@@ -1,0 +1,194 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #ffffff;
+  font-family: "Arial", "Trebuchet MS", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #111111;
+  line-height: 1.35;
+  padding: 20px 16px;
+}
+
+.pagina {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.banner-principal {
+  background-color: #2b0080;
+  min-height: 84px;
+  border: 2px solid #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  margin-bottom: 22px;
+}
+.banner-principal h1 {
+  font-family: "Arial", "Trebuchet MS", sans-serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+}
+
+.bloque-estado {
+  margin-bottom: 22px;
+}
+
+.grid-tarjetas {
+  display: grid;
+  gap: 14px;
+}
+@media (max-width: 760px) {
+  .grid-tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .grid-tarjetas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-tarjetas--1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+
+.grid-tarjetas--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-tarjetas--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-tarjetas--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.bloque-estado--no-iniciadas .barra-estado {
+  background-color: #005a1b;
+  min-height: 34px;
+  border: 1.5px solid #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  margin-bottom: 14px;
+  font-family: "Arial", "Trebuchet MS", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+.bloque-estado--no-iniciadas .barra-estado h2 {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.bloque-estado--no-iniciadas .tarjeta-tarea {
+  background-color: #9bc7b2;
+  min-height: 120px;
+  border: 1px solid rgb(45.3996983409%, 69.4238310709%, 57.9577677225%);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.bloque-estado--en-curso .barra-estado {
+  background-color: #f5b414;
+  min-height: 34px;
+  border: 1.5px solid #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  margin-bottom: 14px;
+  font-family: "Arial", "Trebuchet MS", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.35;
+}
+.bloque-estado--en-curso .barra-estado h2 {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.bloque-estado--en-curso .tarjeta-tarea {
+  background-color: #f1e2cf;
+  min-height: 120px;
+  border: 1px solid rgb(89.0904490829%, 77.4016445288%, 62.5958254269%);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.bloque-estado--finalizadas .barra-estado {
+  background-color: #2b0080;
+  min-height: 34px;
+  border: 1.5px solid #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  margin-bottom: 14px;
+  font-family: "Arial", "Trebuchet MS", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+.bloque-estado--finalizadas .barra-estado h2 {
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.bloque-estado--finalizadas .tarjeta-tarea {
+  background-color: #cfa0d4;
+  min-height: 255px;
+  border: 1px solid rgb(72.8286445013%, 46.2233589088%, 75.6589940324%);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  justify-content: flex-start;
+  padding-top: 18px;
+}
+
+.tarjeta-tarea h3 {
+  font-family: "Arial", "Trebuchet MS", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.35;
+}
+.tarjeta-tarea p {
+  font-family: "Arial", "Trebuchet MS", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #111111;
+  line-height: 1.35;
+}
+
+/*# sourceMappingURL=estilos.css.map */

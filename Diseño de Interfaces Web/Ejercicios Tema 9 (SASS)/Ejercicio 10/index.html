@@ -1,12 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="estilos.scss">
-    <title>Ejercicio10</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicio 10</title>
+  <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-    
+  <div class="pagina">
+    <header class="banner-principal">
+      <h1>Gestor de tareas</h1>
+    </header>
+
+    <section class="bloque-estado bloque-estado--no-iniciadas">
+      <div class="barra-estado">
+        <h2>No iniciadas</h2>
+      </div>
+      <div class="grid-tarjetas grid-tarjetas--cuatro">
+        <article class="tarjeta-tarea">
+          <p>Escribe la misión.</p>
+        </article>
+        <article class="tarjeta-tarea">
+          <p>Escribe la misión.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque-estado bloque-estado--en-curso">
+      <div class="barra-estado">
+        <h2>En curso</h2>
+      </div>
+      <div class="grid-tarjetas grid-tarjetas--cuatro">
+        <article class="tarjeta-tarea">
+          <p>Explique las tendencias del sector.</p>
+        </article>
+        <article class="tarjeta-tarea">
+          <p>Exponga los puntos fuertes de la marca en comparación con otros.</p>
+        </article>
+        <article class="tarjeta-tarea">
+          <p>Exponga los puntos débiles de la marca en comparación con otros.</p>
+        </article>
+        <article class="tarjeta-tarea">
+          <p>Explique la política de precios de la marca.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque-estado bloque-estado--finalizadas">
+      <div class="barra-estado">
+        <h2>Finalizadas</h2>
+      </div>
+      <div class="grid-tarjetas grid-tarjetas--cuatro">
+        <article class="tarjeta-tarea tarjeta-tarea--alta">
+          <h3>Compradores</h3>
+          <p>Suministre datos sobre la información demográfica de los usuarios, sus intereses y valores, y también acerca de los desafíos que enfrentan.</p>
+        </article>
+        <article class="tarjeta-tarea tarjeta-tarea--alta">
+          <h3>Mensaje clave</h3>
+          <p>Aquellos que la marca desea comunicar a su audiencia de manera destacada y prioritaria. Resalte por qué su servicio es valioso.</p>
+        </article>
+        <article class="tarjeta-tarea tarjeta-tarea--alta">
+          <h3>Canales y contenidos</h3>
+          <p>Enumere los canales, el presupuesto para cada uno y sus plazos para los contenidos.</p>
+        </article>
+        <article class="tarjeta-tarea tarjeta-tarea--alta">
+          <h3>Planes para el canal</h3>
+          <p>Enumere las cosas que hay que hacer o mejorar para cada canal de marketing.</p>
+        </article>
+      </div>
+    </section>
+  </div>
 </body>
 </html>

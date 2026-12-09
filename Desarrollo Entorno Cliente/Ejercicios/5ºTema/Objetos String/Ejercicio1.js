@@ -3,7 +3,7 @@ function normalizarRegistro(nombreCompleto, correo) {
   const nombreLimpio = nombreCompleto.trim();
   const correoLimpio = correo.trim().toLowerCase();
   const posicionArroba = correoLimpio.indexOf("@");
-  // Separar las partes de correo por @
+  // Separar las partes del correo por @
   if (posicionArroba !== -1) {
     const usuario = correoLimpio.slice(0, posicionArroba);
     const dominio = correoLimpio.slice(posicionArroba + 1);

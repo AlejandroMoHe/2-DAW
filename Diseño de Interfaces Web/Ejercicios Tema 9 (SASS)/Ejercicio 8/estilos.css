@@ -1,0 +1,86 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111111;
+  font-family: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.navbar {
+  background-color: #222222;
+  padding: 12px 24px;
+}
+.navbar .nav-lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.navbar .nav-lista a {
+  color: #f3f4f6;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.navbar .nav-lista a:hover {
+  color: #60a5fa;
+}
+
+.contenedor {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.tarjeta-seccion {
+  background-color: #222222;
+  border: 2px solid #111111;
+  border-radius: 3px;
+  padding: 24px 28px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  margin-bottom: 20.7px;
+}
+.tarjeta-seccion h2 {
+  color: #3b82f6;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.tarjeta-seccion p {
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+
+.seccion-tareas {
+  margin-top: 27px;
+  padding-top: 12px;
+}
+.seccion-tareas h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  color: #111111;
+}
+
+.lista-tareas {
+  list-style: none;
+}
+.lista-tareas .tarea--completada {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 6px 0;
+  color: #15803d;
+}
+.lista-tareas .tarea--pendiente {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 6px 0;
+  color: #4b5563;
+}
+
+/*# sourceMappingURL=estilos.css.map */

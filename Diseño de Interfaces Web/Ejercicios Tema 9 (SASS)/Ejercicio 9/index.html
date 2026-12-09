@@ -1,12 +1,184 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="estilos.scss">
-    <title>Ejercicio9</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicio 9</title>
+  <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-    
+  <div class="app-wrapper">
+    <header class="banner-gestor">
+      <h1>Gestor tareas</h1>
+    </header>
+
+    <section class="panel-formulario" aria-label="Agregar nueva tarea">
+      <form class="form-tarea" action="#" method="get">
+        <div class="campo-grupo">
+          <label for="titulo-tarea">Nueva tarea</label>
+          <input
+            type="text"
+            id="titulo-tarea"
+            name="titulo-tarea"
+            placeholder="Ej.: Repasar mixins y bucles en Sass"
+          />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="estado-tarea">Estado inicial</label>
+          <select id="estado-tarea" name="estado-tarea">
+            <option value="no-iniciadas">No iniciadas (Pendiente)</option>
+            <option value="en-curso">En curso (Pendiente)</option>
+            <option value="finalizadas">Finalizadas (Completada)</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="prioridad-tarea">Prioridad</label>
+          <select id="prioridad-tarea" name="prioridad-tarea">
+            <option value="baja">Baja</option>
+            <option value="media" selected>Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn--primario">Agregar tarea</button>
+      </form>
+    </section>
+
+    <main class="tablero-columnas">
+      <section class="columna columna--no-iniciadas">
+        <div class="columna__cabecera">
+          <h2>No iniciadas</h2>
+        </div>
+        <div class="columna__cuerpo">
+          <article class="tarjeta-tarea prioridad--media">
+            <p class="tarjeta-tarea__titulo">Planificar sprint</p>
+            <span class="tarjeta-tarea__badge">Prioridad: Media</span>
+            <div class="tarjeta-tarea__acciones">
+              <a href="#en-curso" class="btn btn--secundario">A En curso</a>
+              <a href="#finalizadas" class="btn btn--exito">Completar</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-tarea prioridad--alta">
+            <p class="tarjeta-tarea__titulo">Revisar requisitos</p>
+            <span class="tarjeta-tarea__badge">Prioridad: Alta</span>
+            <div class="tarjeta-tarea__acciones">
+              <a href="#en-curso" class="btn btn--secundario">A En curso</a>
+              <a href="#finalizadas" class="btn btn--exito">Completar</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-tarea prioridad--baja">
+            <p class="tarjeta-tarea__titulo">Definir paleta cromática</p>
+            <span class="tarjeta-tarea__badge">Prioridad: Baja</span>
+            <div class="tarjeta-tarea__acciones">
+              <a href="#en-curso" class="btn btn--secundario">A En curso</a>
+              <a href="#finalizadas" class="btn btn--exito">Completar</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="en-curso" class="columna columna--en-curso">
+        <div class="columna__cabecera">
+          <h2>En curso</h2>
+        </div>
+        <div class="columna__cuerpo">
+          <article class="tarjeta-tarea prioridad--alta">
+            <p class="tarjeta-tarea__titulo">Maquetar con Sass</p>
+            <span class="tarjeta-tarea__badge">Prioridad: Alta</span>
+            <div class="tarjeta-tarea__acciones">
+              <a href="#pendientes" class="btn btn--neutro">Pendiente</a>
+              <a href="#finalizadas" class="btn btn--exito">Completar</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-tarea prioridad--baja">
+            <p class="tarjeta-tarea__titulo">Documentar mixins</p>
+            <span class="tarjeta-tarea__badge">Prioridad: Baja</span>
+            <div class="tarjeta-tarea__acciones">
+              <a href="#pendientes" class="btn btn--neutro">Pendiente</a>
+              <a href="#finalizadas" class="btn btn--exito">Completar</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-tarea prioridad--media">
+            <p class="tarjeta-tarea__titulo">Ajustar variables y bucles</p>
+            <span class="tarjeta-tarea__badge">Prioridad: Media</span>
+            <div class="tarjeta-tarea__acciones">
+              <a href="#pendientes" class="btn btn--neutro">Pendiente</a>
+              <a href="#finalizadas" class="btn btn--exito">Completar</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-tarea prioridad--alta">
+            <p class="tarjeta-tarea__titulo">Comprobar prioridades</p>
+            <span class="tarjeta-tarea__badge">Prioridad: Alta</span>
+            <div class="tarjeta-tarea__acciones">
+              <a href="#pendientes" class="btn btn--neutro">Pendiente</a>
+              <a href="#finalizadas" class="btn btn--exito">Completar</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="finalizadas" class="columna columna--finalizadas">
+        <div class="columna__cabecera">
+          <h2>Finalizadas</h2>
+        </div>
+        <div class="columna__cuerpo">
+          <article class="tarjeta-tarea prioridad--media completada">
+            <p class="tarjeta-tarea__titulo">Instalar Dart Sass</p>
+            <span class="tarjeta-tarea__badge">Completada</span>
+            <div class="tarjeta-tarea__acciones">
+              <a href="#en-curso" class="btn btn--neutro">Reabrir</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-tarea prioridad--baja completada">
+            <p class="tarjeta-tarea__titulo">Crear estructura HTML</p>
+            <span class="tarjeta-tarea__badge">Completada</span>
+            <div class="tarjeta-tarea__acciones">
+              <a href="#en-curso" class="btn btn--neutro">Reabrir</a>
+            </div>
+          </article>
+
+          <article class="tarjeta-tarea prioridad--alta completada">
+            <p class="tarjeta-tarea__titulo">Configurar watch en consola</p>
+            <span class="tarjeta-tarea__badge">Completada</span>
+            <div class="tarjeta-tarea__acciones">
+              <a href="#en-curso" class="btn btn--neutro">Reabrir</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <section id="pendientes" class="resumen-listas">
+      <div class="lista-panel lista-panel--pendientes">
+        <h3>Tareas pendientes</h3>
+        <ul class="lista-resumen">
+          <li>Planificar sprint</li>
+          <li>Revisar requisitos</li>
+          <li>Definir paleta cromática</li>
+          <li>Maquetar con Sass</li>
+          <li>Documentar mixins</li>
+          <li>Ajustar variables y bucles</li>
+          <li>Comprobar prioridades</li>
+        </ul>
+      </div>
+
+      <div id="completadas" class="lista-panel lista-panel--completadas">
+        <h3>Tareas completadas</h3>
+        <ul class="lista-resumen">
+          <li>Instalar Dart Sass</li>
+          <li>Crear estructura HTML</li>
+          <li>Configurar watch en consola</li>
+        </ul>
+      </div>
+    </section>
+  </div>
 </body>
 </html>

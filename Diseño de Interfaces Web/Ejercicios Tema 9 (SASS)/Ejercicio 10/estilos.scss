@@ -1,0 +1,174 @@
+@use "sass:color";
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+
+$color-fondo-pagina: #ffffff;
+$color-banner-principal: #2b0080;
+$color-borde-oscuro: #111111;
+$color-texto-claro: #ffffff;
+$color-texto-oscuro: #111111;
+
+$color-no-iniciadas: #005a1b;
+$color-en-curso: #f5b414;
+$color-finalizadas: #2b0080;
+
+$color-tarjeta-no-iniciadas: #9bc7b2;
+$color-tarjeta-en-curso: #f1e2cf;
+$color-tarjeta-finalizadas: #cfa0d4;
+
+$fuente-principal: "Arial", "Trebuchet MS", sans-serif;
+$ancho-pagina: 920px;
+$separacion-bloques: 22px;
+$separacion-grid: 14px;
+$alto-banner: 84px;
+$alto-barra: 34px;
+$alto-tarjeta-corta: 120px;
+$alto-tarjeta-larga: 255px;
+
+$estados: (
+  "no-iniciadas": ($color-no-iniciadas, $color-texto-claro, $color-tarjeta-no-iniciadas, $alto-tarjeta-corta),
+  "en-curso": ($color-en-curso, $color-texto-oscuro, $color-tarjeta-en-curso, $alto-tarjeta-corta),
+  "finalizadas": ($color-finalizadas, $color-texto-claro, $color-tarjeta-finalizadas, $alto-tarjeta-larga)
+);
+
+@mixin reset-basico {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@mixin texto-base($tamano: 0.85rem, $peso: 600, $color: $color-texto-oscuro) {
+  font-family: $fuente-principal;
+  font-size: $tamano;
+  font-weight: $peso;
+  color: $color;
+  line-height: 1.35;
+}
+
+@mixin banner-superior($bg: $color-banner-principal, $alto: $alto-banner) {
+  background-color: $bg;
+  min-height: $alto;
+  border: 2px solid $color-borde-oscuro;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  margin-bottom: $separacion-bloques;
+}
+
+@mixin barra-seccion($bg, $color-texto) {
+  background-color: $bg;
+  min-height: $alto-barra;
+  border: 1.5px solid $color-borde-oscuro;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  margin-bottom: $separacion-grid;
+  @include texto-base(0.88rem, 700, $color-texto);
+}
+
+@mixin tarjeta-estado($bg, $alto) {
+  background-color: $bg;
+  min-height: $alto;
+  border: 1px solid color.adjust($bg, $lightness: -12%);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+@function columnas-iguales($cantidad) {
+  @return math.div(100%, $cantidad);
+}
+
+* {
+  @include reset-basico;
+}
+
+body {
+  background-color: $color-fondo-pagina;
+  @include texto-base(0.85rem, 600, $color-texto-oscuro);
+  padding: 20px 16px;
+}
+
+.pagina {
+  max-width: $ancho-pagina;
+  margin: 0 auto;
+}
+
+.banner-principal {
+  @include banner-superior();
+
+  h1 {
+    @include texto-base(2.1rem, 700, $color-texto-claro);
+    letter-spacing: 0.2px;
+  }
+}
+
+.bloque-estado {
+  margin-bottom: $separacion-bloques;
+}
+
+.grid-tarjetas {
+  display: grid;
+  gap: $separacion-grid;
+
+  @media (max-width: 760px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@for $cols from 1 through 4 {
+  .grid-tarjetas--#{$cols} {
+    grid-template-columns: repeat($cols, 1fr);
+  }
+}
+
+@each $nombre, $datos in $estados {
+  $bg-barra: list.nth($datos, 1);
+  $color-barra: list.nth($datos, 2);
+  $bg-tarjeta: list.nth($datos, 3);
+  $alto-tarjeta: list.nth($datos, 4);
+
+  .bloque-estado--#{$nombre} {
+    .barra-estado {
+      @include barra-seccion($bg-barra, $color-barra);
+
+      h2 {
+        font-size: inherit;
+        font-weight: inherit;
+        color: inherit;
+      }
+    }
+
+    .tarjeta-tarea {
+      @include tarjeta-estado($bg-tarjeta, $alto-tarjeta);
+
+      @if $nombre == "finalizadas" {
+        justify-content: flex-start;
+        padding-top: 18px;
+      } @else {
+        justify-content: center;
+      }
+    }
+  }
+}
+
+.tarjeta-tarea {
+  h3 {
+    @include texto-base(0.82rem, 700, $color-texto-oscuro);
+  }
+
+  p {
+    @include texto-base(0.76rem, 600, $color-texto-oscuro);
+  }
+}

@@ -9,7 +9,7 @@ function filtrarComentario(texto, palabraProhibida) {
   const palabrasLimpias = censuraTotal
     .split(" ")
     .map((palabra) => palabra.replaceAll("_", " "));
-  // Mostrar las palabras con las censuras y su número
+  // Mostrar las censuras y el numero total de censuras
   console.log("Array de palabras:", palabrasLimpias);
   console.log("Total de palabras:", palabrasLimpias.length);
 

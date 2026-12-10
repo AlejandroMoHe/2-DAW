@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de reproducción de música</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Reproductor de música online</h1>
+    </header>
+
+    <main>
+        <div id="reproductor">
+            <h2 id="cancion-actual">Ninguna canción seleccionada</h2>
+            <button id="btn-reproducir" data-estado="pausado">Reproducir</button>
+        </div>
+
+        <h3>Lista de canciones</h3>
+        <ul id="playlist">
+            <li class="pista" data-genero="flamenco-fusion" data-duracion="210">Ojos de Manzanilla - 3:30</li>
+            <li class="pista reproduciendo" data-genero="rock" data-duracion="180">Noche en la Costa - 3:00</li>
+            <li class="pista" data-genero="pop" data-duracion="240">Viento del Sur - 4:00</li>
+            <li class="pista" data-genero="rock" data-duracion="200">Riff Motrileño - 3:20</li>
+        </ul>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

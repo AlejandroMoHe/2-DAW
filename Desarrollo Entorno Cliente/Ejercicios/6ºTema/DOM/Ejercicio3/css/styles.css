@@ -1,0 +1,29 @@
+/* ---> Estilos para la lonja de frutos */
+body {
+    font-family: sans-serif;
+    background-color: #fdf6e3;
+    color: #433422;
+    padding: 20px;
+}
+
+button {
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+button:hover {
+    background-color: #15803d;
+}
+
+.fruto {
+    background-color: #ffffff;
+    padding: 10px;
+    margin-bottom: 6px;
+    border: 1px solid #d97706;
+    border-radius: 4px;
+}

@@ -1,0 +1,31 @@
+/* ---> Estilos para el reproductor musical */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #18181b;
+    color: #f4f4f5;
+    padding: 20px;
+}
+
+#reproductor {
+background-color: #27272a;
+padding: 16px;
+border-radius: 8px;
+margin-bottom: 20px;
+}
+
+.pista {
+    padding: 10px;
+    border-bottom: 1px solid #3f3f46;
+    cursor: pointer;
+}
+
+.reproduciendo {
+    color: #22c55e;
+    font-weight: bold;
+    border-left: 4px solid #22c55e;
+    padding-left: 8px;
+}
+
+.destacado-rock {
+    background-color: #3f3f46;
+}

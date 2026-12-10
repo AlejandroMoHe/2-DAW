@@ -1,0 +1,25 @@
+/* ---> Estilos base para la guía de playas de Motril */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f9ff;
+    color: #1e293b;
+    margin: 20px;
+}
+
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+/* ---> Estilo para destacar la playa principal */
+.destacada {
+    border-left: 6px solid #0284c7;
+    background-color: #e0f2fe;
+}
+
+.resaltado-js {
+    box-shadow: 0 0 10px rgba(2, 132, 199, 0.5);
+}

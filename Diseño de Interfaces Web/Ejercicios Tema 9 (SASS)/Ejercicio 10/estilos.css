@@ -1,194 +1,177 @@
+.estado--pendientes h2 {
+  background: #006b3c;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+
+.estado--curso h2 {
+  background: #f0a000;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+
+.estado--finalizadas h2 {
+  background: #4a079e;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+
+.tarea:nth-child(1) {
+  order: 1;
+}
+
+.tarea:nth-child(2) {
+  order: 2;
+}
+
+.tarea:nth-child(3) {
+  order: 3;
+}
+
+.tarea:nth-child(4) {
+  order: 4;
+}
+
+.tarea:nth-child(1) {
+  border-bottom-width: 1px;
+}
+
+.tarea:nth-child(2) {
+  border-bottom-width: 2px;
+}
+
+.tarea:nth-child(3) {
+  border-bottom-width: 3px;
+}
+
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
-  background-color: #ffffff;
-  font-family: "Arial", "Trebuchet MS", sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #111111;
-  line-height: 1.35;
-  padding: 20px 16px;
+  font-family: Arial, sans-serif;
+  color: #211b24;
+  margin: 0;
+  padding: 14px;
+  background: #fffdfd;
 }
 
-.pagina {
-  max-width: 920px;
+.gestor {
+  width: 100%;
+  max-width: 1100px;
   margin: 0 auto;
 }
 
-.banner-principal {
-  background-color: #2b0080;
-  min-height: 84px;
-  border: 2px solid #111111;
+.cabecera {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 20px;
-  margin-bottom: 22px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  min-height: 82px;
+  margin-bottom: 20px;
+  background: #4a079e;
+  color: white;
 }
-.banner-principal h1 {
-  font-family: "Arial", "Trebuchet MS", sans-serif;
-  font-size: 2.1rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.35;
-  letter-spacing: 0.2px;
-}
-
-.bloque-estado {
-  margin-bottom: 22px;
+.cabecera h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  text-align: center;
 }
 
-.grid-tarjetas {
+.estado {
+  margin-bottom: 16px;
+  width: 100%;
+}
+.estado h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  margin: 0 0 10px;
+  padding: 6px;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+.estado--pendientes .tarea {
+  background: #c4e1d8;
+  color: #211b24;
+  border: none;
+  border-radius: 4px;
+}
+.estado--curso .tarea {
+  background: #f8e9dc;
+  color: #211b24;
+  border: none;
+  border-radius: 4px;
+}
+.estado--finalizadas .tarea {
+  background: #cda4c9;
+  color: #211b24;
+  border: none;
+  border-radius: 4px;
+}
+
+.tareas {
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
 }
-@media (max-width: 760px) {
-  .grid-tarjetas {
+
+.tarea {
+  min-height: 80px;
+  padding: 14px 10px;
+  font-size: 0.75rem;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-style: solid;
+  border-color: transparent;
+}
+.tarea:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.18);
+}
+.tarea:focus-visible {
+  outline: 2px solid #4a079e;
+  outline-offset: 2px;
+}
+
+.estado--pendientes .tarea {
+  min-height: 80px;
+}
+
+.estado--curso .tarea {
+  min-height: 80px;
+}
+
+.estado--finalizadas .tarea {
+  min-height: 205px;
+}
+
+.gestor {
+  max-width: 1100px;
+}
+
+@media (max-width: 650px) {
+  body {
+    padding: 10px;
+  }
+  .cabecera {
+    min-height: 65px;
+  }
+  .cabecera h1 {
+    font-size: 1.4rem;
+  }
+  .tareas {
     grid-template-columns: repeat(2, 1fr);
   }
-}
-@media (max-width: 480px) {
-  .grid-tarjetas {
-    grid-template-columns: 1fr;
+  .estado--finalizadas .tarea {
+    min-height: 130px;
   }
-}
-
-.grid-tarjetas--1 {
-  grid-template-columns: repeat(1, 1fr);
-}
-
-.grid-tarjetas--2 {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.grid-tarjetas--3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.grid-tarjetas--4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.bloque-estado--no-iniciadas .barra-estado {
-  background-color: #005a1b;
-  min-height: 34px;
-  border: 1.5px solid #111111;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 14px;
-  margin-bottom: 14px;
-  font-family: "Arial", "Trebuchet MS", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.35;
-}
-.bloque-estado--no-iniciadas .barra-estado h2 {
-  font-size: inherit;
-  font-weight: inherit;
-  color: inherit;
-}
-.bloque-estado--no-iniciadas .tarjeta-tarea {
-  background-color: #9bc7b2;
-  min-height: 120px;
-  border: 1px solid rgb(45.3996983409%, 69.4238310709%, 57.9577677225%);
-  padding: 14px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 8px;
-  justify-content: center;
-}
-
-.bloque-estado--en-curso .barra-estado {
-  background-color: #f5b414;
-  min-height: 34px;
-  border: 1.5px solid #111111;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 14px;
-  margin-bottom: 14px;
-  font-family: "Arial", "Trebuchet MS", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #111111;
-  line-height: 1.35;
-}
-.bloque-estado--en-curso .barra-estado h2 {
-  font-size: inherit;
-  font-weight: inherit;
-  color: inherit;
-}
-.bloque-estado--en-curso .tarjeta-tarea {
-  background-color: #f1e2cf;
-  min-height: 120px;
-  border: 1px solid rgb(89.0904490829%, 77.4016445288%, 62.5958254269%);
-  padding: 14px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 8px;
-  justify-content: center;
-}
-
-.bloque-estado--finalizadas .barra-estado {
-  background-color: #2b0080;
-  min-height: 34px;
-  border: 1.5px solid #111111;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 14px;
-  margin-bottom: 14px;
-  font-family: "Arial", "Trebuchet MS", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.35;
-}
-.bloque-estado--finalizadas .barra-estado h2 {
-  font-size: inherit;
-  font-weight: inherit;
-  color: inherit;
-}
-.bloque-estado--finalizadas .tarjeta-tarea {
-  background-color: #cfa0d4;
-  min-height: 255px;
-  border: 1px solid rgb(72.8286445013%, 46.2233589088%, 75.6589940324%);
-  padding: 14px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 8px;
-  justify-content: flex-start;
-  padding-top: 18px;
-}
-
-.tarjeta-tarea h3 {
-  font-family: "Arial", "Trebuchet MS", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #111111;
-  line-height: 1.35;
-}
-.tarjeta-tarea p {
-  font-family: "Arial", "Trebuchet MS", sans-serif;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: #111111;
-  line-height: 1.35;
 }
 
 /*# sourceMappingURL=estilos.css.map */

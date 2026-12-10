@@ -1,402 +1,266 @@
-@use "sass:color";
-@use "sass:list";
-@use "sass:map";
-@use "sass:math";
-@use "sass:string";
+$color-fondo: #fffafd;
+$color-pendientes: #a00083;
+$color-curso: #ff9f00;
+$color-finalizadas: #4a08a5;
+$color-texto: #171019;
+$color-tarjeta: #fff;
+$fuente-principal: Arial, Helvetica, sans-serif;
+$radio-grande: 20px;
+$radio-pequeno: 12px;
+$espacio: 10px;
 
-$color-fondo-app: #f8fafc;
-$color-banner-fondo: #b7d2c2;
-$color-banner-borde: #1e293b;
-$color-texto-principal: #111827;
-$color-texto-claro: #ffffff;
-
-$color-no-iniciadas: #6b007b;
-$color-en-curso: #f59e0b;
-$color-finalizadas: #1e1b8a;
-
-$color-primario: #2563eb;
-$color-exito: #15803d;
-$color-prioridad-base: #334155;
-$color-baja: #0284c7;
-$color-media: #d97706;
-$color-alta: #dc2626;
-
-$fuente-gestor: "Arial", "Trebuchet MS", sans-serif;
-$tamano-titulo-banner: 2.35rem;
-$tamano-titulo-columna: 1rem;
-$tamano-tarea: 0.92rem;
-$tamano-texto-base: 0.95rem;
-
-$margen-seccion: 20px;
-$margen-tarjeta: 10px;
-$padding-columna: 16px;
-$radio-banner: 26px;
-$radio-pildora: 16px;
-$radio-columna: 22px;
-$radio-tarjeta: 8px;
-
-$estados-columnas: (
-  "no-iniciadas": $color-no-iniciadas,
-  "en-curso": $color-en-curso,
-  "finalizadas": $color-finalizadas
-);
-
-$niveles-prioridad: "baja", "media", "alta";
-
-@mixin reset-base {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@function a-rem($pixeles) {
+  @return ($pixeles / 16) * 1rem;
 }
 
-@mixin tipografia-gestor($tamano: $tamano-texto-base, $peso: 400, $color: $color-texto-principal) {
-  font-family: $fuente-gestor;
-  font-size: $tamano;
-  font-weight: $peso;
-  color: $color;
-}
-
-@mixin estilo-banner($bg: $color-banner-fondo, $radio: $radio-banner) {
-  background-color: $bg;
-  border: 2px solid $color-banner-borde;
-  border-radius: $radio;
-  padding: 16px 24px;
-  text-align: center;
-  margin-bottom: $margen-seccion;
-}
-
-@mixin estilo-formulario($gap: 14px) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: $gap;
-  align-items: end;
-}
-
-@mixin estilo-campo-entrada {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 6px;
-  background-color: #ffffff;
-  @include tipografia-gestor($tamano: 0.9rem, $peso: 400);
-
-  &:focus {
-    outline: 2px solid $color-primario;
-    border-color: $color-primario;
-  }
-}
-
-@mixin estilo-boton($bg, $texto: $color-texto-claro) {
-  display: inline-block;
-  text-decoration: none;
-  background-color: $bg;
-  color: $texto;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 14px;
-  cursor: pointer;
-  @include tipografia-gestor($tamano: 0.85rem, $peso: 600, $color: $texto);
-  transition: transform 0.15s ease, background-color 0.2s ease;
-
-  &:hover {
-    background-color: color.adjust($bg, $lightness: -8%);
-    transform: translateY(-1px);
-  }
-}
-
-@mixin cabecera-columna($bg) {
-  background-color: $bg;
-  color: $color-texto-claro;
-  border-radius: $radio-pildora;
-  padding: 8px 18px;
-  text-align: center;
-  margin-bottom: $margen-tarjeta;
-  @include tipografia-gestor($tamano: $tamano-titulo-columna, $peso: 700, $color: $color-texto-claro);
-}
-
-@mixin contenedor-columna($bg, $min-alto: 320px) {
-  background-color: $bg;
-  border-radius: $radio-columna;
-  padding: $padding-columna;
-  min-height: $min-alto;
-  display: flex;
-  flex-direction: column;
-  gap: $margen-tarjeta;
-}
-
-@mixin tarjeta-tarea-base($borde-color: $color-prioridad-base) {
-  background-color: #ffffff;
-  border-left: 5px solid $borde-color;
-  border-radius: $radio-tarjeta;
-  padding: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-@mixin insignia-prioridad($bg, $texto: #ffffff) {
-  align-self: flex-start;
-  background-color: $bg;
-  color: $texto;
-  border-radius: 999px;
-  padding: 2px 9px;
-  @include tipografia-gestor($tamano: 0.75rem, $peso: 700, $color: $texto);
-}
-
-@mixin estado-completada($color-marca: $color-exito) {
-  opacity: 0.94;
-
-  .tarjeta-tarea__titulo {
-    color: $color-marca;
-    text-decoration: line-through;
-  }
-}
-
-@mixin panel-lista($borde-izq) {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-left: 5px solid $borde-izq;
-  border-radius: 10px;
-  padding: 16px;
-}
-
-@function tono-prioridad($color-base, $ajuste-luz) {
-  @return color.adjust($color-base, $lightness: $ajuste-luz);
-}
-
-@function fondo-suave($color, $peso: 12%) {
-  @return color.mix(#ffffff, $color, $peso);
-}
-
-@function saturar-suave($color, $saturacion: 10%) {
-  @return color.scale($color, $saturation: $saturacion);
-}
-
-@function ancho-columna($total-columnas) {
-  @return math.div(100%, $total-columnas);
-}
-
-@function espaciado-seguro($a, $b) {
-  @return math.max($a, $b);
-}
-
-@function total-estados() {
-  @return list.length($estados-columnas);
-}
-
-@function primera-prioridad() {
-  @return list.nth($niveles-prioridad, 1);
-}
-
-@function color-de-estado($clave) {
-  @return map.get($estados-columnas, $clave);
-}
-
-@function texto-limpio($valor) {
-  @return string.unquote("#{$valor}");
-}
-
-* {
-  @include reset-base;
-}
-
-body {
-  background-color: $color-fondo-app;
-  @include tipografia-gestor($tamano: $tamano-texto-base, $peso: 400);
-  padding: espaciado-seguro($margen-seccion, 16px);
-}
-
-.app-wrapper {
-  max-width: 1120px;
-  margin: 0 auto;
-}
-
-.banner-gestor {
-  @include estilo-banner();
-
-  h1 {
-    @include tipografia-gestor(
-      $tamano: $tamano-titulo-banner,
-      $peso: 800,
-      $color: $color-texto-principal
-    );
-    letter-spacing: -0.5px;
-  }
-}
-
-.panel-formulario {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: $margen-seccion;
-  margin-bottom: $margen-seccion;
-}
-
-.form-tarea {
-  @include estilo-formulario(14px);
-
-  .campo-grupo {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-
-    label {
-      @include tipografia-gestor($tamano: 0.85rem, $peso: 700);
-    }
-
-    input,
-    select {
-      @include estilo-campo-entrada;
-    }
-  }
-}
-
-$variantes-boton: (
-  "primario": $color-primario,
-  "secundario": #4f46e5,
-  "exito": $color-exito,
-  "neutro": #64748b
-);
-
-@each $nombre, $color in $variantes-boton {
-  .btn--#{$nombre} {
-    @if $nombre == "exito" {
-      @include estilo-boton(saturar-suave($color, 8%));
-    } @else if $nombre == "neutro" {
-      @include estilo-boton(tono-prioridad($color, 5%));
-    } @else {
-      @include estilo-boton($color);
-    }
-  }
-}
-
-.tablero-columnas {
-  display: grid;
-  grid-template-columns: repeat(total-estados(), 1fr);
-  gap: ($margen-seccion + 4px);
-  margin-bottom: ($margen-seccion * 1.5);
-
-  @media (max-width: 820px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-@each $estado, $color-estado in $estados-columnas {
-  .columna--#{$estado} {
-    .columna__cabecera {
-      @include cabecera-columna($color-estado);
-    }
-
-    .columna__cuerpo {
-      @if $estado == "en-curso" {
-        @include contenedor-columna($color-estado);
-      } @else {
-        @include contenedor-columna(tono-prioridad($color-estado, -4%));
-      }
-    }
-  }
-}
-
-$peso-baja: 1;
-$peso-media: 2;
-$peso-alta: 3;
-
-@each $prioridad in $niveles-prioridad {
-  $color-asignado: $color-prioridad-base;
-  $escala-borde: 5px;
-
-  @if $prioridad == "alta" {
-    $color-asignado: tono-prioridad($color-alta, -4%);
-    $escala-borde: $escala-borde + 2px;
-  } @else if $prioridad == "media" {
-    $color-asignado: $color-media;
-    $escala-borde: $escala-borde + 1px;
-  } @else if $prioridad == "baja" and primera-prioridad() == "baja" {
-    $color-asignado: $color-baja;
+@function color-texto($fondo) {
+  @if (lightness($fondo) > 55%) {
+    @return #24152a;
   } @else {
-    $color-asignado: $color-prioridad-base;
-  }
-
-  .prioridad--#{$prioridad} {
-    @include tarjeta-tarea-base($color-asignado);
-    border-left-width: $escala-borde;
-
-    .tarjeta-tarea__badge {
-      @include insignia-prioridad($color-asignado);
-    }
+    @return #fff;
   }
 }
 
-.tarjeta-tarea {
-  &__titulo {
-    @include tipografia-gestor($tamano: $tamano-tarea, $peso: 700);
-  }
+@mixin centrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-  &__acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 4px;
-  }
+@mixin tarjeta-tarea {
+  width: 30px;
+  height: 36px;
+  padding: 5px 3px;
+  border: 0;
+  border-radius: 1px;
+  background: $color-tarjeta;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+  cursor: pointer;
+}
 
-  &.completada {
-    @include estado-completada($color-exito);
+@mixin columna($color) {
+  background: $color;
+  color: color-texto($color);
+  border-radius: $radio-grande;
+}
+
+@mixin etiqueta($color) {
+  background: $color;
+  color: color-texto($color);
+  border-radius: 30px;
+  text-align: center;
+}
+
+@mixin sombra-suave {
+  box-shadow: 0 4px 12px rgba(65, 15, 55, .10);
+}
+
+@mixin linea-tarea($ancho) {
+  display: block;
+  width: $ancho;
+  height: 2px;
+  margin: 3px auto;
+  background: #d7a7c8;
+}
+
+@mixin espacio-interno($valor: $espacio) {
+  padding: $valor;
+}
+
+@mixin texto-base {
+  font-family: $fuente-principal;
+  color: $color-texto;
+}
+
+@mixin tamanio-columna($alto) {
+  min-height: $alto;
+}
+
+@mixin transicion {
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+@mixin pantalla-pequena {
+  @media (max-width: 600px) {
+    @content;
+  }
+}
+
+$estados: (
+  pendientes: $color-pendientes,
+  curso: $color-curso,
+  finalizadas: $color-finalizadas
+);
+
+@each $nombre, $color in $estados {
+  .columna--#{$nombre} h2 {
+    @include etiqueta($color);
   }
 }
 
 @for $i from 1 through 4 {
-  .orden-paso-#{$i} {
-    order: $i;
-    padding-left: ($i * 2px);
+  .tareas .tarea:nth-child(#{$i}) {
+    z-index: $i;
   }
 }
 
-$paso-espaciado: 1;
-@while $paso-espaciado <= 3 {
-  .espaciado-nivel-#{$paso-espaciado} {
-    margin-top: ($paso-espaciado * 6px);
+$numero-linea: 1;
+@while $numero-linea <= 2 {
+  .tarea span:nth-child(#{$numero-linea}) {
+    @include linea-tarea(percentage(1 / $numero-linea));
   }
-  $paso-espaciado: $paso-espaciado + 1;
+  $numero-linea: $numero-linea + 1;
 }
 
-.resumen-listas {
+* {
+  box-sizing: border-box;
+}
+
+body {
+  @include texto-base;
+  margin: 0;
+  min-height: 100vh;
+  background: $color-fondo;
+}
+
+.gestor {
+  width: min(94%, 900px);
+  margin: 28px auto;
+}
+
+.cabecera {
+  @include centrar;
+  @include sombra-suave;
+  min-height: 105px;
+  margin-bottom: 12px;
+  border-radius: $radio-grande;
+  background: #c9d8c5;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+}
+
+.tablero {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: $margen-seccion;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
 
-  @media (max-width: 720px) {
-    grid-template-columns: 1fr;
+.columna {
+  @include espacio-interno(0 0 12px);
+  @include tamanio-columna(440px);
+
+  h2 {
+    @include centrar;
+    @include sombra-suave;
+    min-height: 38px;
+    margin: 0 0 8px;
+    padding: 5px;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  &--pendientes {
+    @include columna($color-pendientes);
+  }
+
+  &--curso {
+    @include columna($color-curso);
+  }
+
+  &--finalizadas {
+    @include columna($color-finalizadas);
   }
 }
 
-.lista-panel--pendientes {
-  @include panel-lista($color-en-curso);
-  background-color: fondo-suave($color-en-curso, 8%);
-
-  h3 {
-    color: tono-prioridad($color-en-curso, -20%);
-    margin-bottom: 10px;
-  }
-}
-
-.lista-panel--completadas {
-  @include panel-lista($color-exito);
-  background-color: fondo-suave($color-exito, 8%);
-
-  h3 {
-    color: $color-exito;
-    margin-bottom: 10px;
-  }
-}
-
-.lista-resumen {
-  list-style: disc inside;
+.tareas {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 390px;
+  padding: 18px 16px;
+}
 
-  li {
-    @include tipografia-gestor($tamano: 0.9rem, $peso: 500);
+.tarea {
+  @include tarjeta-tarea;
+  @include transicion;
+
+  &:hover {
+    transform: translateY(-3px) rotate(-1deg);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .2);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+.columna--pendientes .tarea:nth-child(2),
+.columna--finalizadas .tarea:nth-child(2) {
+  margin: 38px 0 0 12px;
+}
+
+.columna--curso .tarea {
+  margin: 0;
+}
+
+.ayuda {
+  margin: 12px 0 0;
+  color: #777;
+  font-size: .75rem;
+  text-align: center;
+}
+
+$ancho-tablero: 900px;
+@if $ancho-tablero >= 700px {
+  .gestor {
+    max-width: $ancho-tablero;
+  }
+} @else {
+  .gestor {
+    max-width: 100%;
+  }
+}
+
+@include pantalla-pequena {
+  .gestor {
+    width: 94%;
+    margin: 18px auto;
+  }
+
+  .cabecera {
+    min-height: 82px;
+  }
+
+  .tablero {
+    gap: 7px;
+  }
+
+  .columna {
+    min-height: 340px;
+
+    h2 {
+      min-height: 34px;
+      font-size: .75rem;
+    }
+  }
+
+  .tareas {
+    gap: 8px;
+    min-height: 300px;
+    padding: 12px 8px;
+  }
+
+  .tarea {
+    width: 25px;
+    height: 32px;
   }
 }
